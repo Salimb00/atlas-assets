@@ -71,8 +71,17 @@ with sync_playwright() as p:
     expect(page.locator("[name=tag]")).to_be_disabled()
     page.locator("#close-dialog").click()
     page.locator("[data-view=overview]").click()
+    for width in (320,390,768):
+        page.set_viewport_size({"width":width,"height":844})
+        dimensions=page.evaluate("""() => ({
+            viewport:window.innerWidth, document:document.documentElement.scrollWidth,
+            overflowing:[...document.querySelectorAll('body *')].filter(e => {
+              const r=e.getBoundingClientRect();
+              return r.right > window.innerWidth+1 && r.width && !e.closest('.table-wrap');
+            }).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right})).slice(0,12)
+        })""")
+        assert dimensions["document"] <= dimensions["viewport"],f"Unexpected viewport overflow: {dimensions}"
     page.set_viewport_size({"width":390,"height":844})
-    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),"Unexpected mobile horizontal overflow"
     page.screenshot(path=str(OUT/"mobile.png"),full_page=True)
     assert not errors,errors
     context.close()

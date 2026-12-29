@@ -81,6 +81,24 @@ dialog{border:none;border-radius:13px;padding:0;color:var(--ink);width:min(625px
 .fields textarea:disabled,.fields select:disabled{background:#eff3f5;color:#687b84;}
 @media(max-width:650px){.login-card{padding:25px;}.user-label{display:none;}.topbar-right{gap:7px;}.topbar-right .profile-avatar{width:27px;height:27px;}.breadcrumb{gap:5px;font-size:11px;}}
 
+/* Contain the scrollable inventory and its visually hidden table heading. */
+.table-wrap{position:relative;max-width:100%;min-width:0;}
+main{min-width:0;}
+@media(max-width:650px){
+  .content,.panel,.toolbar,.page-heading,.heading-actions,.metrics,.distribution-data{min-width:0;max-width:100%;}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .metric-top{flex-wrap:wrap;}
+  .metric-icon{flex-shrink:0;}
+  .search-wrap{min-width:0;}
+  .filter-wrap{min-width:0;flex:1 1 140px;}
+  .filter-wrap select{min-width:0;max-width:100%;flex:1;}
+  .topbar-right,.breadcrumb{min-width:0;}
+  .breadcrumb strong{overflow-wrap:anywhere;}
+  .page-buttons{flex-wrap:wrap;}
+  .demo-login-options{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .demo-login-options .button{white-space:normal;}
+}
+
 </style>
 
 </head>
