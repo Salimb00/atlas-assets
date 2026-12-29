@@ -1,5 +1,7 @@
 # Atlas Assets
 
+[![CI](https://github.com/Salimb00/atlas-assets/actions/workflows/ci.yml/badge.svg)](https://github.com/Salimb00/atlas-assets/actions/workflows/ci.yml)
+
 A full-stack IT asset management portfolio project. Atlas tracks organizational hardware, its assignment, location and lifecycle, with a role-based workspace and a change log for registrations, edits and removals.
 
 ## Features
@@ -69,7 +71,19 @@ The Dockerfile is included for reproducibility but was not container-tested in t
 
 ## Application screenshots
 
-The browser integration test saves genuine screenshots of the login, dashboard, asset editor and mobile layout. Download the `atlas-ui-screenshots` artifact from a successful [CI run](../../actions) or generate the images locally with the browser test below.
+Screenshots captured by the passing automated Chromium browser integration test using fictional demo data.
+
+### Asset dashboard
+
+![Asset inventory dashboard](docs/screenshots/dashboard.png)
+
+### Sign-in and role selection
+
+![Sign-in screen](docs/screenshots/login.png)
+
+Additional views: [Create an asset](docs/screenshots/asset-form.png) · [Mobile inventory](docs/screenshots/mobile.png).
+
+All four images can be regenerated with the browser test below. The successful [CI run](https://github.com/Salimb00/atlas-assets/actions/runs/52573402056) includes the original screenshot artifact and test results.
 
 ## Architecture
 
