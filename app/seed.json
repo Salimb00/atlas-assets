@@ -1,0 +1,14 @@
+[
+  {"tag":"IT-1001","name":"MacBook Pro 14","category":"Laptop","status":"Assigned","assignee":"Emma Jensen","location":"Aarhus HQ","serial":"MP14001","purchase_date":"2025-11-18","notes":"Design team. Includes USB-C charger."},
+  {"tag":"IT-1002","name":"Dell Latitude 5450","category":"Laptop","status":"Available","assignee":"","location":"Aarhus HQ","serial":"DL545002","purchase_date":"2026-02-13","notes":"Ready for onboarding."},
+  {"tag":"IT-1003","name":"Dell UltraSharp U2723QE","category":"Monitor","status":"Assigned","assignee":"Oliver Nielsen","location":"Aarhus HQ","serial":"DU272303","purchase_date":"2025-08-22","notes":""},
+  {"tag":"IT-1004","name":"iPhone 15","category":"Mobile","status":"Assigned","assignee":"Sofia Hansen","location":"Remote","serial":"IP15004","purchase_date":"2025-10-04","notes":""},
+  {"tag":"IT-1005","name":"Lenovo ThinkPad T14","category":"Laptop","status":"Maintenance","assignee":"","location":"Service desk","serial":"LT14005","purchase_date":"2024-12-10","notes":"Keyboard replacement pending."},
+  {"tag":"IT-1006","name":"Logitech MX Keys","category":"Peripheral","status":"Available","assignee":"","location":"Aarhus HQ","serial":"MXK006","purchase_date":"2026-04-15","notes":""},
+  {"tag":"IT-1007","name":"HP EliteBook 840","category":"Laptop","status":"Assigned","assignee":"Noah Larsen","location":"Randers","serial":"HP840007","purchase_date":"2025-09-11","notes":""},
+  {"tag":"IT-1008","name":"Samsung Galaxy S24","category":"Mobile","status":"Available","assignee":"","location":"Aarhus HQ","serial":"SGS24008","purchase_date":"2026-01-21","notes":""},
+  {"tag":"IT-1009","name":"Cisco Catalyst 9200","category":"Network","status":"Assigned","assignee":"IT Operations","location":"Server room","serial":"CSC920009","purchase_date":"2025-06-07","notes":"Switch for the office network."},
+  {"tag":"IT-1010","name":"Dell UltraSharp U2419H","category":"Monitor","status":"Retired","assignee":"","location":"Storage","serial":"DU241910","purchase_date":"2020-03-16","notes":"Awaiting responsible recycling."},
+  {"tag":"IT-1011","name":"Apple Mac mini M4","category":"Desktop","status":"Assigned","assignee":"Mia Andersen","location":"Aarhus HQ","serial":"AMM4011","purchase_date":"2026-03-12","notes":""},
+  {"tag":"IT-1012","name":"Jabra Evolve2 65","category":"Peripheral","status":"Available","assignee":"","location":"Randers","serial":"JE65012","purchase_date":"2026-05-04","notes":""}
+]

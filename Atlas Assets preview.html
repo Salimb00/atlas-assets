@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Atlas Assets | IT Asset Management</title>
+  <style>
+:root {
+  --bg: #f5f7f9; --surface: #fff; --ink: #182b36; --muted: #647783; --line: #e0e7eb;
+  --nav: #142c38; --nav-muted: #9fb3bb; --accent: #106e62; --accent-dark: #09594e;
+  --assigned: #2672b9; --available: #18866b; --maintenance: #d38c37; --retired: #8c9ca7;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 14px; color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #65b7aa; outline-offset: 2px; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.sidebar { background: var(--nav); color: #fff; padding: 31px 18px 22px; display: flex; flex-direction: column; min-height: 100vh; position: sticky; top: 0; height: 100vh; }
+.brand { display: flex; align-items: center; gap: 12px; margin: 0 0 54px 10px; text-decoration: none; color: #fff; font-size: 31px; font-weight: 750; line-height: .96; letter-spacing: -1.5px; }
+.brand small { display: block; font-size: 11px; font-weight: 450; letter-spacing: .3px; color: #a7bfc6; line-height: 1.15; margin-top: 8px; }
+.brand-accent { color: #70d7bc; }
+.brand-mark { background: #1c776c; width: 43px; height: 43px; display: flex; justify-content: center; align-items: center; gap: 3px; padding: 9px; border-radius: 12px; }
+.brand-mark i { width: 6px; border-radius: 2px; background: #c1f3db; height: 21px; transform: skewY(-21deg); }
+.brand-mark i:nth-child(2) { height: 28px; background: #fff; }.brand-mark i:nth-child(3) { height: 16px; }
+.nav-label { font-size: 10px; letter-spacing: 1.2px; color: #91aab3; font-weight: 650; margin: 0 13px 10px; }
+.nav-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 12px; border: 0; border-radius: 8px; background: transparent; color: #b6c8cf; text-align: left; font-weight: 550; margin: 3px 0; min-height: 45px; }
+.nav-item:hover { background: #234552; color: #fff; }.nav-item.active { background: #23594f; color: #e1fbef; }
+.nav-icon { font-size: 21px; width: 22px; text-align: center; line-height: 1; }.nav-count { margin-left: auto; font-size: 11px; color: #bed6d1; background: #30525a; padding: 3px 6px; border-radius: 5px; }
+.sidebar-bottom { margin-top: auto; }.workspace { display:flex; align-items:center; gap:10px; border-top: 1px solid #35515b; padding:19px 2px 14px; }
+.workspace-avatar { border-radius:9px; background:#e2eee8; color:#145f55; font-size:12px; font-weight:750; display:grid; place-items:center; width:36px;height:36px; }
+.workspace strong, .workspace small { display:block; }.workspace strong { font-size:12px; font-weight:650; }.workspace small { font-size:11px; color:#a0b7bf; margin-top:5px; }
+.connection { display:flex; gap:7px; align-items:center; color:#afc7cc; font-size:11px; padding-left:3px; }.connection i { height:7px;width:7px;background:#58d4a9;border-radius:50%; }.connection.offline i { background:#f1a86e; }
+.topbar { background:var(--surface); height:67px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 33px; }
+.breadcrumb { display:flex; gap:12px;align-items:center;color:var(--muted);font-size:13px; }.breadcrumb strong { color:var(--ink);font-weight:650; }.chevron { color:#9dacb4; font-size:19px; }.topbar-right{ display:flex; gap:14px;align-items:center; }.mode-label { color:var(--muted);font-size:12px; }.profile-avatar { display:grid;place-items:center; width:34px;height:34px;background:#e4efec;color:#28665e;border:1px solid #d6e5e0;border-radius:50%;font-weight:700;font-size:12px;}
+.content { max-width: 1540px; margin: auto; padding: 31px 33px 16px; }
+.preview-banner { display:flex;justify-content:space-between;align-items:center;padding:11px 15px;border:1px solid #cde2df;background:#eaf5f2;color:#30685e;border-radius:8px;margin-bottom:20px;font-size:12px; }
+.page-heading { display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:26px; }
+.eyebrow { color:#4c7974;letter-spacing:1.35px;font-size:10px;font-weight:750;margin:0 0 7px; }
+h1,h2,h3,p { margin:0; } h1 { font-size:31px; font-weight:730;letter-spacing:-1.1px;line-height:1.15; } .page-heading p:not(.eyebrow){ color:var(--muted);margin-top:8px;font-size:13px;line-height:1.55; }
+.heading-actions { display:flex;gap:9px;flex-shrink:0; }
+.button { display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;min-height:39px;padding:8px 14px;font-weight:650;white-space:nowrap;font-size:12px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:background .12s,border .12s; }
+.button.secondary:hover, .button.compact:hover:not(:disabled) { background:#f3f7f6; border-color:#bacdc8; }
+.button.primary { color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:0 2px 3px #105d4d13; }.button.primary:hover {background:var(--accent-dark);}.button-icon{font-size:17px;font-weight:500;line-height:1;}
+.metrics { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:15px; }
+.metric { border:1px solid var(--line);border-radius:11px;background:#fff;min-height:125px;padding:17px;display:flex;flex-direction:column;justify-content:space-between; box-shadow:0 2px 3px #24404e04; text-align:left;color:var(--ink); }
+.metric:hover {border-color:#9fc4b9;}.metric.is-selected{border-color:#338778;box-shadow:0 0 0 1px #33877830;}.metric-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#526773;font-weight:600;}.metric-icon{display:grid;place-items:center;border-radius:8px;width:33px;height:33px;background:#edf2f5;color:#516b76;font-size:19px;}.metric-icon.available{background:#e2f3ed;color:var(--available);}.metric-icon.assigned{background:#e8f1fb;color:var(--assigned);}.metric-icon.maintenance{background:#f9efdf;color:#aa6a20;}
+.metric-value{display:block;font-size:29px;font-weight:750;letter-spacing:-.7px;margin:6px 0 4px;line-height:1.05;}.metric-detail{color:#71838c;font-size:11px;}
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 4px #24404e04; }
+.distribution { display:flex;align-items:center;gap:32px;padding:19px 20px;margin-bottom:21px; }.distribution-copy{min-width:177px;} h2 { font-size:17px;font-weight:700;letter-spacing:-.3px; } .distribution-copy p,.panel-heading p { color:var(--muted);font-size:12px;margin-top:5px; }.distribution-data{flex:1;min-width:0;}.distribution-bar{display:flex;gap:3px;height:10px;border-radius:10px;overflow:hidden;background:#eaf0f3;}.distribution-bar span{min-width:0;}.distribution-legend{display:flex;flex-wrap:wrap;gap:8px 19px;margin-top:9px;}.legend-item{display:flex;align-items:center;gap:6px;color:#60737d;font-size:11px;}.legend-item i{border-radius:50%;width:7px;height:7px;}.legend-item strong{color:var(--ink);font-weight:700;}
+.panel-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 15px; }.count-tag{display:inline-block;font-size:11px;vertical-align:2px;color:#336b61;background:#e9f4f0;border:1px solid #dcece6;border-radius:12px;padding:2px 8px;letter-spacing:0;margin-left:4px;}
+.toolbar { display:flex;gap:9px;align-items:center;padding:0 20px 17px; flex-wrap:wrap;}
+.search-wrap{display:flex;align-items:center;gap:7px;border:1px solid #dce4e8;border-radius:7px;background:#fff;min-height:38px;flex:1;min-width:220px;padding:0 10px;}.search-wrap:focus-within{border-color:#65b7aa;box-shadow:0 0 0 2px #65b7aa33;}.search-icon{font-size:23px;color:#77919b;line-height:1;}.search-wrap input{border:0;min-width:0;width:100%;padding:8px 0;outline:none!important;color:var(--ink);font-size:12px;}.search-wrap input::placeholder{color:#8899a1;}
+.filter-wrap{display:flex;align-items:center;gap:5px;border:1px solid #dce4e8;padding:0 9px;border-radius:7px;min-height:38px;}.filter-label{font-size:11px;color:#81919a;}.filter-wrap select{border:0;background:#fff;color:var(--ink);font-size:12px;font-weight:550;min-height:34px;max-width:145px;}.text-button{border:0;background:transparent;color:var(--accent);font-weight:650;font-size:12px;padding:5px 3px;}.text-button:hover{text-decoration:underline;}
+.table-wrap {overflow-x:auto;} table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;} thead{background:#f7f9fa;border-top:1px solid #e8edef;border-bottom:1px solid #e8edef;} th{font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;color:#697c86;padding:12px 12px;} th:first-child,td:first-child{padding-left:20px;} th:last-child,td:last-child{padding-right:20px;} .sort-button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0;text-align:left;}.sort-button span{color:#92a3ab;margin-left:3px;font-size:13px;}
+td{padding:12px;color:#475e69;font-size:12px;border-bottom:1px solid #edf1f3;height:62px;}tbody tr:last-child td{border-bottom:0;}tbody tr:hover{background:#fbfdfc;}.asset-cell{display:flex;gap:11px;align-items:center;}.asset-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:8px;background:#eef3f6;color:#50717e;font-size:20px;flex-shrink:0;}.asset-icon.mobile{background:#e8f3f0;color:#34796c;}.asset-icon.network{background:#eceef9;color:#626eaa;}.asset-icon.peripheral{background:#f6f0e5;color:#a47738;}
+.asset-name{display:block;border:0;background:none;color:var(--ink);font-weight:680;padding:0;text-align:left;font-size:12px;max-width:220px;overflow:hidden;text-overflow:ellipsis;}.asset-name:hover{text-decoration:underline;color:var(--accent);}.asset-tag{font-size:11px;color:#82939d;margin-top:4px;display:block;}
+.status{display:inline-flex;align-items:center;gap:5px;border-radius:18px;padding:4px 8px;font-size:11px;font-weight:650;}.status i{width:6px;height:6px;border-radius:50%;background:currentColor;}.status.available{background:#e7f5ed;color:#197657;}.status.assigned{background:#eaf2fc;color:#296ba7;}.status.maintenance{background:#fcf1e2;color:#9e631f;}.status.retired{background:#edf1f3;color:#697d88;}
+.person{display:flex;align-items:center;gap:7px;}.person-avatar{width:23px;height:23px;display:grid;place-items:center;font-size:9px;background:#e8eef5;color:#516f8e;border-radius:50%;font-weight:700;}.unassigned{color:#a1afb6;}.row-action{border:1px solid #e2e8eb;border-radius:6px;background:#fff;padding:6px 9px;color:#3a5f66;font-size:11px;font-weight:650;}.row-action:hover{background:#eaf5f2;border-color:#accfc4;}
+.pagination{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e9eef0;padding:13px 20px;color:#6b7f89;font-size:11px;gap:10px;}.page-buttons{display:flex;align-items:center;gap:10px;}.button.compact{min-height:29px;padding:5px 9px;font-size:11px;}.empty-state{text-align:center;padding:45px 20px;}.empty-icon{font-size:30px;color:#83a49d;}.empty-state h3{margin:8px 0;font-size:15px;}.empty-state p{color:var(--muted);margin-bottom:16px;font-size:12px;}
+.activity-row{padding:15px 20px;display:flex;gap:13px;border-top:1px solid #edf1f3;align-items:center;}.activity-icon{border-radius:9px;display:grid;place-items:center;min-width:36px;height:36px;background:#ebf4ef;color:#186d58;font-size:20px;}.activity-icon.deleted{background:#f8e8e7;color:#a75048;}.activity-icon.updated{background:#e7f0fa;color:#326ba0;}.activity-content{flex:1;min-width:0;}.activity-content strong{font-size:13px;}.activity-content p{color:var(--muted);font-size:12px;line-height:1.5;margin-top:4px;}.activity-date{color:var(--muted);font-size:11px;text-align:right;}.activity-empty{padding:28px 20px;color:var(--muted);}
+.footer{margin-top:20px;color:#8da0a8;text-align:center;font-size:11px;}.footer span{padding:0 4px;}
+dialog{border:none;border-radius:13px;padding:0;color:var(--ink);width:min(625px,calc(100% - 28px));max-height:calc(100dvh - 30px);box-shadow:0 18px 75px #132f3d36;overflow:auto;}dialog::backdrop{background:#102e3e70;backdrop-filter:blur(2px);}.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;padding:23px;border-bottom:1px solid var(--line);}.dialog-heading h2{font-size:23px;}.dialog-heading p:not(.eyebrow){color:var(--muted);font-size:12px;margin-top:6px;}.close-button{border:0;background:#edf3f4;color:#526e78;border-radius:7px;font-size:22px;width:32px;height:32px;line-height:1;}.dialog-body{padding:23px;}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px;}.fields label{display:flex;flex-direction:column;font-size:12px;font-weight:650;gap:7px;}.fields label span{color:#147568;display:inline;}.fields input,.fields select,.fields textarea{min-width:0;border:1px solid #d9e3e6;border-radius:7px;padding:10px 11px;font-size:13px;color:var(--ink);background:#fff; min-height:40px;}.fields input:disabled{background:#eff3f5;color:#9aa8ad;}.fields input::placeholder,.fields textarea::placeholder{color:#9baab0;}.full-field{grid-column:1/-1;}.dialog-footer{display:flex;justify-content:space-between;align-items:center;padding:16px 23px;border-top:1px solid var(--line);gap:10px;background:#fafcfc;}.dialog-footer-right{display:flex;gap:8px;margin-left:auto;}.button.danger{color:#a23a36;background:#fff4f3;border-color:#f0d7d4;}.button.danger:hover{background:#fce5e2;}.form-error{padding:10px 12px;background:#fff1f0;color:#9d3c32;border:1px solid #f4d0ca;border-radius:7px;font-size:12px;margin-bottom:15px;}.toast{position:fixed;bottom:22px;right:22px;max-width:min(400px,calc(100vw - 44px));background:#174d46;color:#fff;padding:13px 17px;border-radius:9px;box-shadow:0 4px 25px #12362b30;z-index:10;font-size:13px;}.toast.error{background:#873a34;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media(max-width:1180px){.shell{grid-template-columns:200px minmax(0,1fr);}.content{padding:27px 22px 15px;}.topbar{padding:0 22px;}.sidebar{padding:25px 13px 18px;}.metrics{gap:10px;}.metric{padding:13px;}.distribution{gap:17px;}}
+@media(max-width:900px){.shell{grid-template-columns:74px minmax(0,1fr);}.sidebar{padding:19px 10px;}.brand{margin:0 auto 34px;font-size:0;gap:0;}.brand>span:nth-child(2){display:none;}.nav-label,.nav-count,.workspace,.connection span{display:none;}.nav-item{font-size:0;justify-content:center;padding:10px;}.nav-icon{font-size:23px;}.connection{justify-content:center;padding:0;}.metric-value{font-size:26px;}.distribution{flex-wrap:wrap;gap:12px;}.distribution-copy{min-width:147px;}.page-heading{align-items:flex-start;}.heading-actions{margin-top:14px;}.page-heading h1{font-size:27px;}}
+@media(max-width:650px){.shell{display:block;}.sidebar{height:auto;min-height:auto;position:static;padding:11px 13px;flex-direction:row;align-items:center;gap:10px;}.brand{margin:0;}.brand-mark{width:32px;height:32px;}.brand-mark i{height:16px;}.brand-mark i:nth-child(2){height:21px;}.brand-mark i:nth-child(3){height:12px;}.sidebar nav{display:flex;flex:1;justify-content:flex-end;gap:5px;}.nav-item{width:auto;min-height:36px;padding:7px 10px;margin:0;}.sidebar-bottom{display:none;}.topbar{height:49px;padding:0 15px;}.content{padding:19px 12px;}.page-heading{flex-direction:column;gap:4px;margin-bottom:17px;}.heading-actions{margin-top:7px;width:100%;}.heading-actions .button{flex:1;}.metrics{grid-template-columns:1fr 1fr;gap:9px;}.metric{min-height:107px;}.distribution{padding:15px;}.distribution-data{flex-basis:100%;}.panel-heading{padding:16px 13px 12px;}.toolbar{padding:0 13px 12px;}.search-wrap{flex-basis:100%;}.filter-wrap{flex:1;justify-content:space-between;}.filter-wrap select{max-width:120px;}th:first-child,td:first-child{padding-left:13px;}th:last-child,td:last-child{padding-right:13px;}.pagination{padding:11px 13px;flex-wrap:wrap;}.fields{grid-template-columns:1fr;}.dialog-body,.dialog-heading{padding:17px;}.dialog-footer{padding:13px;}.preview-banner{gap:8px;}.topbar-right .mode-label{display:none;}}
+
+.login-page{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 75% 15%,#dcece8,transparent 58%),#f5f7f9;}
+.login-card{width:min(100%,420px);border:1px solid #dfe7e7;background:#fff;border-radius:16px;box-shadow:0 12px 40px #223a3612;padding:35px;}
+.login-brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:30px;letter-spacing:-1.5px;margin-bottom:32px;}.login-brand strong span{color:var(--accent);}
+.login-card h1{font-size:28px;}.login-intro{font-size:13px;color:var(--muted);margin:8px 0 25px;line-height:1.55;}
+.login-fields{grid-template-columns:1fr;}.login-submit{width:100%;margin-top:20px;min-height:43px;}
+.demo-login-options{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:9px;}.demo-login-options p,.demo-login-options small{grid-column:1/-1;color:var(--muted);font-size:12px;}.demo-login-options p{font-weight:650;}
+.demo-login-options .button{padding:9px 5px;}.login-foot{margin-top:24px;color:var(--muted);font-size:12px;}.signed-in{display:flex;align-items:center;gap:8px;}.user-label{display:flex;flex-direction:column;gap:3px;}.user-label strong{font-size:11px;}.user-label small{font-size:10px;color:var(--muted);text-transform:capitalize;}
+.fields textarea:disabled,.fields select:disabled{background:#eff3f5;color:#687b84;}
+@media(max-width:650px){.login-card{padding:25px;}.user-label{display:none;}.topbar-right{gap:7px;}.topbar-right .profile-avatar{width:27px;height:27px;}.breadcrumb{gap:5px;font-size:11px;}}
+
+</style>
+
+</head>
+<body>
+  <section class="login-page" id="login-page">
+    <article class="login-card">
+      <div class="login-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>atlas<span>.</span></strong></div>
+      <h1>Welcome back</h1><p class="login-intro">Sign in to your IT asset workspace.</p>
+      <form id="login-form">
+        <div id="login-error" class="form-error" role="alert" hidden></div>
+        <div class="fields login-fields">
+          <label>Username<input name="username" autocomplete="username" required maxlength="64" placeholder="Your username"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Your password"></label>
+        </div>
+        <button id="login-button" class="button primary login-submit" type="submit">Sign in</button>
+      </form>
+      <div id="demo-login-options" class="demo-login-options" hidden>
+        <p>Demo accounts</p>
+        <button type="button" class="button secondary" id="demo-admin">Try administrator</button>
+        <button type="button" class="button secondary" id="demo-viewer">Try read-only viewer</button>
+        <small>Fictional data for demonstration only.</small>
+      </div>
+    </article>
+    <p class="login-foot">Atlas Assets · IT asset management</p>
+  </section>
+  <div class="shell" id="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Atlas Assets overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>atlas<span class="brand-accent">.</span><small>Asset management</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="overview" aria-label="Overview"><span class="nav-icon dashboard-icon" aria-hidden="true">▦</span> Overview</button>
+        <button class="nav-item" data-view="assets" aria-label="All assets"><span class="nav-icon" aria-hidden="true">▤</span> All assets <span id="nav-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="activity" aria-label="Activity log"><span class="nav-icon" aria-hidden="true">◷</span> Activity log</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace"><span class="workspace-avatar">IT</span><div><strong>IT Operations</strong><small>Inventory workspace</small></div></div>
+        <span class="connection"><i></i><span id="connection-text">Connecting…</span></span>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="chevron">›</span><strong id="breadcrumb">Overview</strong></div><div class="topbar-right"><span id="mode-label" class="mode-label">Local workspace</span><div class="signed-in"><span class="profile-avatar" id="profile-avatar">IT</span><div class="user-label"><strong id="user-name"></strong><small id="user-role"></small></div></div><button class="button compact" id="logout-button">Sign out</button></div></header>
+      <div class="content">
+        <div id="preview-banner" class="preview-banner" hidden><span>Private preview · Uses sample data stored in this browser.</span><button id="reset-preview" type="button" class="text-button">Reset demo</button></div>
+        <section class="page-heading">
+          <div><p class="eyebrow" id="heading-eyebrow">INVENTORY MANAGEMENT</p><h1 id="page-title">Asset overview</h1><p id="page-description">Track hardware, assignments and the lifecycle of your IT equipment.</p></div>
+          <div class="heading-actions"><button class="button secondary" id="export-button"><span class="button-icon" aria-hidden="true">↓</span> Export CSV</button><button class="button primary" id="add-button"><span class="button-icon" aria-hidden="true">＋</span> Add asset</button></div>
+        </section>
+        <section id="overview-area" aria-label="Inventory overview">
+          <div class="metrics" id="metrics"></div>
+          <div class="distribution panel">
+            <div class="distribution-copy"><h2>Asset distribution</h2><p id="distribution-description">Fleet by lifecycle status</p></div>
+            <div class="distribution-data"><div class="distribution-bar" id="distribution-bar" aria-label="Asset status breakdown"></div><div class="distribution-legend" id="distribution-legend"></div></div>
+          </div>
+        </section>
+        <section class="panel inventory" id="inventory-area" aria-labelledby="inventory-title">
+          <div class="panel-heading"><div><h2 id="inventory-title">Asset inventory <span class="count-tag" id="inventory-count">0</span></h2><p>Manage equipment across your organization.</p></div></div>
+          <div class="toolbar">
+            <label class="search-wrap"><span aria-hidden="true" class="search-icon">⌕</span><input id="search" type="search" placeholder="Search assets, tags or people…" aria-label="Search assets"></label>
+            <label class="filter-wrap"><span class="filter-label">Status</span><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option></select></label>
+            <label class="filter-wrap"><span class="filter-label">Category</span><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select></label>
+            <button type="button" id="clear-filters" class="text-button" hidden>Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr>
+              <th><button class="sort-button" data-sort="tag">Asset <span id="sort-tag">↑</span></button></th>
+              <th>Category</th><th><button class="sort-button" data-sort="status">Status <span id="sort-status">↕</span></button></th>
+              <th>Assigned to</th><th>Location</th><th><span class="sr-only">Actions</span></th>
+            </tr></thead><tbody id="asset-rows"></tbody></table>
+            <div id="empty-state" class="empty-state" hidden><div class="empty-icon">▤</div><h3>No assets found</h3><p>Try changing the filters or register a new asset.</p><button id="empty-clear" class="button secondary">Clear filters</button></div>
+          </div>
+          <div class="pagination"><span id="page-info" aria-live="polite"></span><div class="page-buttons"><button id="prev-page" class="button compact">‹ Previous</button><span id="page-number"></span><button id="next-page" class="button compact">Next ›</button></div></div>
+        </section>
+        <section id="activity-area" class="panel activity" hidden>
+          <div class="panel-heading"><div><h2>Recent changes</h2><p>Track asset registrations, updates and removals.</p></div></div>
+          <div id="activity-list"></div>
+        </section>
+        <p class="footer">Atlas Assets <span>·</span> IT asset inventory</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="asset-dialog">
+    <form id="asset-form">
+      <div class="dialog-heading"><div><p class="eyebrow">ASSET RECORD</p><h2 id="dialog-title">Add asset</h2><p id="dialog-description">Register equipment in your inventory.</p></div><button type="button" class="close-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <div class="dialog-body">
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+        <div class="fields">
+          <label>Asset tag *<input name="tag" required minlength="2" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9\-]*" placeholder="IT-1013"></label>
+          <label>Asset name *<input name="name" required minlength="2" maxlength="120" placeholder="Dell Latitude 5450"></label>
+          <label>Category *<select name="category" required></select></label>
+          <label>Status *<select name="status" required></select></label>
+          <label>Assigned to<input name="assignee" maxlength="100" placeholder="Person or team"></label>
+          <label>Location *<input name="location" required minlength="2" maxlength="100" placeholder="Aarhus HQ"></label>
+          <label>Serial number<input name="serial" maxlength="100" placeholder="Optional"></label>
+          <label>Purchase date<input type="date" name="purchase_date"></label>
+          <label class="full-field">Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Condition, warranty, or other relevant details"></textarea></label>
+        </div>
+      </div>
+      <div class="dialog-footer"><button type="button" class="button danger" id="delete-button" hidden>Delete asset</button><div class="dialog-footer-right"><button type="button" class="button secondary" id="cancel-button">Cancel</button><button class="button primary" type="submit" id="save-button">Save asset</button></div></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+<script>window.ATLAS_PREVIEW=true; window.ATLAS_SEED=[{"tag": "IT-1001", "name": "MacBook Pro 14", "category": "Laptop", "status": "Assigned", "assignee": "Emma Jensen", "location": "Aarhus HQ", "serial": "MP14001", "purchase_date": "2025-11-18", "notes": "Design team. Includes USB-C charger."}, {"tag": "IT-1002", "name": "Dell Latitude 5450", "category": "Laptop", "status": "Available", "assignee": "", "location": "Aarhus HQ", "serial": "DL545002", "purchase_date": "2026-02-13", "notes": "Ready for onboarding."}, {"tag": "IT-1003", "name": "Dell UltraSharp U2723QE", "category": "Monitor", "status": "Assigned", "assignee": "Oliver Nielsen", "location": "Aarhus HQ", "serial": "DU272303", "purchase_date": "2025-08-22", "notes": ""}, {"tag": "IT-1004", "name": "iPhone 15", "category": "Mobile", "status": "Assigned", "assignee": "Sofia Hansen", "location": "Remote", "serial": "IP15004", "purchase_date": "2025-10-04", "notes": ""}, {"tag": "IT-1005", "name": "Lenovo ThinkPad T14", "category": "Laptop", "status": "Maintenance", "assignee": "", "location": "Service desk", "serial": "LT14005", "purchase_date": "2024-12-10", "notes": "Keyboard replacement pending."}, {"tag": "IT-1006", "name": "Logitech MX Keys", "category": "Peripheral", "status": "Available", "assignee": "", "location": "Aarhus HQ", "serial": "MXK006", "purchase_date": "2026-04-15", "notes": ""}, {"tag": "IT-1007", "name": "HP EliteBook 840", "category": "Laptop", "status": "Assigned", "assignee": "Noah Larsen", "location": "Randers", "serial": "HP840007", "purchase_date": "2025-09-11", "notes": ""}, {"tag": "IT-1008", "name": "Samsung Galaxy S24", "category": "Mobile", "status": "Available", "assignee": "", "location": "Aarhus HQ", "serial": "SGS24008", "purchase_date": "2026-01-21", "notes": ""}, {"tag": "IT-1009", "name": "Cisco Catalyst 9200", "category": "Network", "status": "Assigned", "assignee": "IT Operations", "location": "Server room", "serial": "CSC920009", "purchase_date": "2025-06-07", "notes": "Switch for the office network."}, {"tag": "IT-1010", "name": "Dell UltraSharp U2419H", "category": "Monitor", "status": "Retired", "assignee": "", "location": "Storage", "serial": "DU241910", "purchase_date": "2020-03-16", "notes": "Awaiting responsible recycling."}, {"tag": "IT-1011", "name": "Apple Mac mini M4", "category": "Desktop", "status": "Assigned", "assignee": "Mia Andersen", "location": "Aarhus HQ", "serial": "AMM4011", "purchase_date": "2026-03-12", "notes": ""}, {"tag": "IT-1012", "name": "Jabra Evolve2 65", "category": "Peripheral", "status": "Available", "assignee": "", "location": "Randers", "serial": "JE65012", "purchase_date": "2026-05-04", "notes": ""}];
+"use strict";
+const categories = ["Laptop","Desktop","Monitor","Mobile","Peripheral","Network","Other"];
+const statuses = ["Available","Assigned","Maintenance","Retired"];
+const colors = { Available:"#18866b",Assigned:"#2672b9",Maintenance:"#d38c37",Retired:"#8c9ca7" };
+const icons = { Laptop:"▱",Desktop:"▣",Monitor:"▭",Mobile:"▯",Peripheral:"⌨",Network:"▦",Other:"◇" };
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const demo = Boolean(window.ATLAS_PREVIEW);
+const previewKey = "atlas-assets-preview-v1";
+const dateNow = () => new Date().toISOString();
+let previewState;
+let previewUser = null;
+const demoCredentials = {
+  "demo-admin": {username:"demo-admin",display_name:"Demo administrator",role:"admin",password:"AtlasDemoAdmin!2026"},
+  "demo-viewer": {username:"demo-viewer",display_name:"Demo viewer",role:"viewer",password:"AtlasDemoViewer!2026"}
+};
+function resetPreviewData() {
+  const timestamp = dateNow();
+  const assets = window.ATLAS_SEED.map((asset,i) => ({...asset,id:i+1,created_at:timestamp,updated_at:timestamp}));
+  previewState = { assets, nextId:assets.length+1, nextActivityId:assets.length+1, activity:assets.map(a=>({id:a.id,asset_id:a.id,asset_tag:a.tag,asset_name:a.name,action:"Created",detail:"Registered as "+a.status.toLowerCase()+".",actor:"System",created_at:timestamp})).reverse() };
+  persistPreview();
+}
+function persistPreview() {
+  try { localStorage.setItem(previewKey, JSON.stringify(previewState)); } catch (_) { /* file preview can work in memory */ }
+}
+function initPreview() {
+  try { previewState=JSON.parse(localStorage.getItem(previewKey)); } catch (_) { previewState=null; }
+  if (!previewState || !Array.isArray(previewState.assets) || !Array.isArray(previewState.activity)) resetPreviewData();
+}
+function previewRequest(path, options) {
+  const method=options.method || "GET";
+  if(path==="/api/config") return {demo:true};
+  if(path==="/api/login" && method==="POST"){
+    const account=demoCredentials[options.body.username];
+    if(!account || account.password!==options.body.password) throw httpError("Invalid username or password.",401);
+    const {password,...user}=account; previewUser=user;return user;
+  }
+  if(path==="/api/logout"){previewUser=null;return;}
+  if(!previewUser) throw httpError("Sign in to continue.",401);
+  if(path==="/api/me") return previewUser;
+  if(method!=="GET"&&previewUser.role!=="admin") throw httpError("Administrator access is required.",403);
+  if(path==="/api/assets" && method==="GET") return structuredClone(previewState.assets);
+  if(path==="/api/activity") return structuredClone(previewState.activity);
+  const id=Number(path.split("/").pop());
+  const current=previewState.assets.find(a=>a.id===id);
+  if (method==="DELETE") {
+    if(!current) throw Error("Asset not found.");
+    logPreview(current,"Deleted","Removed from inventory.");
+    previewState.assets=previewState.assets.filter(a=>a.id!==id);
+    persistPreview(); return;
+  }
+  const input={...options.body,tag:options.body.tag.toUpperCase()};
+  if(input.status==="Assigned"&&!input.assignee) throw Error("An assigned asset must have an assignee.");
+  if(input.status!=="Assigned"&&input.assignee) throw Error("Only assigned assets can have an assignee.");
+  if(previewState.assets.some(a=>a.id!==id && (a.tag.toLowerCase()===input.tag.toLowerCase() || (input.serial && a.serial.toLowerCase()===input.serial.toLowerCase())))) throw Error("An asset with this tag or serial number already exists.");
+  const now=dateNow();
+  if(method==="POST") {
+    const item={...input,id:previewState.nextId++,created_at:now,updated_at:now};
+    previewState.assets.push(item);logPreview(item,"Created","Registered as "+item.status.toLowerCase()+".");persistPreview();return item;
+  }
+  if(method==="PUT") {
+    if(!current) throw Error("Asset not found.");
+    const changed=Object.keys(input).filter(k=>current[k]!==input[k]);
+    if(!changed.length) return current;
+    const item={...current,...input,updated_at:now};
+    previewState.assets=previewState.assets.map(a=>a.id===id?item:a);
+    logPreview(item,"Updated",changed.includes("status")?"Status changed from "+current.status+" to "+item.status+".":"Changed "+changed.map(f=>f.replaceAll("_"," ")).join(", ")+".");
+    persistPreview();return item;
+  }
+  throw Error("Unsupported preview operation.");
+}
+function logPreview(asset,action,detail) {
+  previewState.activity.unshift({id:previewState.nextActivityId++,asset_id:asset.id,asset_tag:asset.tag,asset_name:asset.name,action,detail,actor:previewUser?.username || "System",created_at:dateNow()});
+}
+function httpError(message,status){const error=Error(message);error.status=status;return error;}
+async function request(path, options={}) {
+  if(demo) return previewRequest(path, options);
+  const response=await fetch(path,{method:options.method || "GET", headers:{"X-Atlas-Request":"1",...(options.body?{"Content-Type":"application/json"}:{})},body:options.body?JSON.stringify(options.body):undefined});
+  if(!response.ok) {
+    const json=await response.json().catch(()=>({detail:"Request failed."}));
+    let detail=json.detail;
+    if(Array.isArray(detail)) detail=detail.map(e=>e.msg.replace(/^Value error, /,"")).join(" ");
+    throw httpError(detail || "Request failed.",response.status);
+  }
+  return response.status===204?undefined:response.json();
+}
+const state={ user:null, assets:[],activity:[],view:"overview",status:"",category:"",query:"",sort:"tag",direction:1,page:1,pageSize:8,editing:null };
+let toastTimer;
+function notify(message,error=false) {
+  const toast=$("toast"); toast.textContent=message;toast.classList.toggle("error",error);toast.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,4000);
+}
+function connectStatus(connected) {
+  $("connection-text").textContent=connected?(demo?"Preview ready":"Database connected"):"Connection unavailable";
+  document.querySelector(".connection").classList.toggle("offline",!connected);
+}
+async function refresh() {
+  try { [state.assets,state.activity]=await Promise.all([request("/api/assets"),request("/api/activity")]); connectStatus(true);render(); }
+  catch(e){if(e.status===401){showLogin("Your session has ended. Please sign in.");return;}connectStatus(false);notify("Could not load inventory. "+e.message,true);render();}
+}
+function setView(view) {
+  if(!["overview","assets","activity"].includes(view)) view="overview";
+  state.view=view;
+  if(location.hash!=="#"+view) location.hash=view;
+  const meta={
+    overview:["Overview","Asset overview","Track hardware, assignments and the lifecycle of your IT equipment."],
+    assets:["All assets","Asset inventory","Search, register and update your organization's equipment."],
+    activity:["Activity log","Activity log","Review changes across your asset inventory."]
+  }[view];
+  $("breadcrumb").textContent=meta[0];$("page-title").textContent=meta[1];$("page-description").textContent=meta[2];
+  $("overview-area").hidden=view!=="overview";$("inventory-area").hidden=view==="activity";$("activity-area").hidden=view!=="activity";
+  $("export-button").hidden=view==="activity";
+  $("add-button").hidden=state.user?.role!=="admin";
+  document.querySelectorAll(".nav-item").forEach(el=>{el.classList.toggle("active",el.dataset.view===view);el.setAttribute("aria-current",el.dataset.view===view?"page":"false");});
+  render();
+}
+function count(status) {return state.assets.filter(a=>a.status===status).length;}
+function renderMetrics() {
+  const total=state.assets.length;
+  const metrics=[["Total assets",total,"All equipment","▦",""],["Assigned",count("Assigned"),"In active use","↗","Assigned"],["Available",count("Available"),"Ready to deploy","✓","Available"],["Maintenance",count("Maintenance"),"Needs attention","!","Maintenance"]];
+  $("metrics").innerHTML=metrics.map(([label,value,detail,icon,status])=>'<button type="button" class="metric '+(state.status===status && !!status?"is-selected":"")+'" data-status="'+status+'"><div class="metric-top">'+label+'<span class="metric-icon '+status.toLowerCase()+'" aria-hidden="true">'+icon+'</span></div><div><span class="metric-value">'+value+'</span><span class="metric-detail">'+detail+'</span></div></button>').join("");
+  $("distribution-description").textContent=total+" tracked assets by lifecycle status";
+  $("distribution-bar").innerHTML=statuses.map(status=>'<span style="width:'+(total?count(status)/total*100:0)+'%;background:'+colors[status]+'" title="'+status+': '+count(status)+'"></span>').join("");
+  $("distribution-legend").innerHTML=statuses.map(status=>'<span class="legend-item"><i style="background:'+colors[status]+'"></i>'+status+' <strong>'+count(status)+'</strong></span>').join("");
+}
+function filteredAssets() {
+  const q=state.query.toLowerCase().trim();
+  return state.assets.filter(a=>(!state.status||a.status===state.status)&&(!state.category||a.category===state.category)&&(!q||[a.name,a.tag,a.assignee,a.serial,a.location].some(v=>String(v||"").toLowerCase().includes(q))))
+    .sort((a,b)=>a[state.sort].localeCompare(b[state.sort],undefined,{numeric:true})*state.direction||a.tag.localeCompare(b.tag));
+}
+function initials(name){return name.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();}
+function statusBadge(status){return '<span class="status '+esc(status.toLowerCase())+'"><i></i>'+esc(status)+'</span>';}
+function renderInventory() {
+  const filtered=filteredAssets(),maxPage=Math.max(1,Math.ceil(filtered.length/state.pageSize));state.page=Math.min(state.page,maxPage);
+  const start=(state.page-1)*state.pageSize,items=filtered.slice(start,start+state.pageSize);
+  $("inventory-count").textContent=filtered.length;$("nav-count").textContent=state.assets.length;
+  $("asset-rows").innerHTML=items.map(a=>'<tr><td><div class="asset-cell"><span class="asset-icon '+esc(a.category.toLowerCase())+'" aria-hidden="true">'+(icons[a.category]||"◇")+'</span><div><button class="asset-name" data-edit="'+a.id+'" title="'+esc(a.name)+'">'+esc(a.name)+'</button><span class="asset-tag">'+esc(a.tag)+'</span></div></div></td><td>'+esc(a.category)+'</td><td>'+statusBadge(a.status)+'</td><td>'+(a.assignee?'<div class="person"><span class="person-avatar">'+esc(initials(a.assignee))+'</span>'+esc(a.assignee)+'</div>':'<span class="unassigned">—</span>')+'</td><td>'+esc(a.location)+'</td><td><button class="row-action" data-edit="'+a.id+'" aria-label="'+(state.user?.role==="admin"?"Edit ":"View ")+esc(a.name)+'">'+(state.user?.role==="admin"?"Edit":"View")+'</button></td></tr>').join("");
+  $("empty-state").hidden=filtered.length!==0;
+  $("page-info").textContent=filtered.length?"Showing "+(start+1)+"–"+(start+items.length)+" of "+filtered.length+" assets":"Showing 0 assets";
+  $("page-number").textContent=state.page+" / "+maxPage;
+  $("prev-page").disabled=state.page===1;$("next-page").disabled=state.page===maxPage;
+  $("clear-filters").hidden=!(state.query||state.category||state.status);
+  for(const field of ["tag","status"]){$("sort-"+field).textContent=state.sort===field?(state.direction===1?"↑":"↓"):"↕";}
+}
+function renderActivity() {
+  const format=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short"});
+  $("activity-list").innerHTML=state.activity.length?state.activity.map(a=>'<article class="activity-row"><span class="activity-icon '+esc(a.action.toLowerCase())+'" aria-hidden="true">'+({Created:"+",Updated:"↻",Deleted:"−"}[a.action]||"•")+'</span><div class="activity-content"><strong>'+esc(a.action)+' · '+esc(a.asset_name)+'</strong><p>'+esc(a.asset_tag)+' · '+esc(a.detail)+' · '+esc(a.actor || 'System')+'</p></div><time class="activity-date" datetime="'+esc(a.created_at)+'">'+esc(format.format(new Date(a.created_at)))+'</time></article>').join(""):'<p class="activity-empty">No activity yet. Changes will appear here.</p>';
+}
+function render(){renderMetrics();renderInventory();renderActivity();}
+function filterByStatus(status){state.status=status;state.page=1;$("status-filter").value=status;render();}
+function clearFilters(){state.query="";state.status="";state.category="";state.page=1;$("search").value="";$("status-filter").value="";$("category-filter").value="";render();}
+const form=$("asset-form"),dialog=$("asset-dialog");
+function updateAssignment(){const assigned=form.elements.status.value==="Assigned";form.elements.assignee.disabled=!assigned;form.elements.assignee.required=assigned;if(!assigned)form.elements.assignee.value="";}
+function openForm(id=null) {
+  if(!state.user)return;
+  if(id===null && state.user.role!=="admin")return;
+  state.editing=id;
+  const readonly=state.user.role!=="admin";
+  const asset=state.assets.find(a=>a.id===id);
+  form.reset();$("form-error").hidden=true;
+  $("dialog-title").textContent=readonly?"Asset details":asset?"Edit asset":"Add asset";
+  $("dialog-description").textContent=readonly?"Read-only access to this asset.":asset?"Update "+asset.tag+" and its lifecycle details.":"Register equipment in your inventory.";
+  $("delete-button").hidden=!asset||readonly;$("save-button").hidden=readonly;$("save-button").textContent=asset?"Save changes":"Save asset";
+  $("cancel-button").textContent=readonly?"Close":"Cancel";
+  for(const field of form.querySelectorAll("input,select,textarea")) field.disabled=readonly;
+  form.elements.status.value="Available";form.elements.category.value="Laptop";
+  if(asset) for(const key of ["tag","name","category","status","assignee","location","serial","purchase_date","notes"]) form.elements[key].value=asset[key]??"";
+  if(!readonly) updateAssignment();dialog.showModal();(readonly?$("cancel-button"):form.elements.tag).focus();
+}
+function showFormError(error){$("form-error").textContent=error.message;$("form-error").hidden=false;}
+async function saveAsset(event){
+  event.preventDefault();if(state.user?.role!=="admin")return;$("form-error").hidden=true;
+  const data={};
+  for(const key of ["tag","name","category","status","assignee","location","serial","purchase_date","notes"])data[key]=form.elements[key].value.trim();
+  data.purchase_date=data.purchase_date||null;
+  $("save-button").disabled=true;$("delete-button").disabled=true;
+  try {
+    await request(state.editing?"/api/assets/"+state.editing:"/api/assets",{method:state.editing?"PUT":"POST",body:data});
+    dialog.close();notify(state.editing?"Asset updated.":"Asset added to inventory.");clearFilters();await refresh();
+  } catch(e){if(e.status===401)showLogin("Your session has ended. Please sign in.");else showFormError(e);}finally{$("save-button").disabled=false;$("delete-button").disabled=false;}
+}
+async function deleteAsset(){
+  if(state.user?.role!=="admin")return;
+  const item=state.assets.find(a=>a.id===state.editing);if(!item)return;
+  if(!window.confirm("Delete "+item.tag+" ("+item.name+")? This removes the asset from inventory. Its activity history will be kept."))return;
+  $("delete-button").disabled=true;$("save-button").disabled=true;
+  try{await request("/api/assets/"+item.id,{method:"DELETE"});dialog.close();notify("Asset deleted.");await refresh();}catch(e){if(e.status===401)showLogin("Your session has ended. Please sign in.");else showFormError(e);}finally{$("delete-button").disabled=false;$("save-button").disabled=false;}
+}
+function exportCsv(){
+  const rows=filteredAssets(),fields=["tag","name","category","status","assignee","location","serial","purchase_date","notes"];
+  // Protect spreadsheet users from formulas contained in editable fields.
+  const cell=value=>{let s=String(value??"");if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+  const csv=[fields.join(","),...rows.map(a=>fields.map(k=>cell(a[k])).join(","))].join("\r\n");
+  const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"}));
+  const link=document.createElement("a");link.href=url;link.download="atlas-assets.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notify("Exported "+rows.length+" asset"+(rows.length===1?"":"s")+".");
+}
+function showLogin(message=""){
+  state.user=null;state.assets=[];state.activity=[];
+  if(dialog.open)dialog.close();
+  $("app-shell").hidden=true;$("login-page").hidden=false;
+  $("login-error").textContent=message;$("login-error").hidden=!message;
+  $("login-form").elements.password.value="";
+}
+async function showApp(user){
+  state.user=user;$("login-page").hidden=true;$("app-shell").hidden=false;
+  $("user-name").textContent=user.display_name;$("user-role").textContent=user.role;
+  $("profile-avatar").textContent=initials(user.display_name);
+  $("add-button").hidden=user.role!=="admin";
+  clearFilters();setView(location.hash.slice(1)||"overview");await refresh();
+}
+async function signIn(event){
+  event.preventDefault();
+  const login=$("login-form");$("login-error").hidden=true;$("login-button").disabled=true;
+  try {
+    const user=await request("/api/login",{method:"POST",body:{username:login.elements.username.value.trim(),password:login.elements.password.value}});
+    login.reset();await showApp(user);
+  }catch(e){$("login-error").textContent=e.message;$("login-error").hidden=false;}
+  finally{$("login-button").disabled=false;}
+}
+async function signOut(){
+  try{await request("/api/logout",{method:"POST"});showLogin();}
+  catch(e){notify("Could not sign out. "+e.message,true);}
+}
+async function initializeAuth(){
+  try{
+    const config=await request("/api/config");
+    $("demo-login-options").hidden=!config.demo;
+    if(config.demo){
+      for(const id of ["demo-admin","demo-viewer"]){
+        $(id).addEventListener("click",()=>{
+          const login=$("login-form");login.elements.username.value=demoCredentials[id].username;login.elements.password.value=demoCredentials[id].password;login.requestSubmit();
+        });
+      }
+    }
+    const user=await request("/api/me");await showApp(user);
+  }catch(e){showLogin(e.status===401?"":e.message);}
+}
+function setup(){
+  if(demo){initPreview();$("preview-banner").hidden=false;$("mode-label").textContent="Offline preview";$("reset-preview").addEventListener("click",()=>{if(confirm("Reset all preview changes?")){resetPreviewData();clearFilters();refresh();notify("Preview reset.");}});}
+  const options=values=>values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+  $("status-filter").insertAdjacentHTML("beforeend",options(statuses));$("category-filter").insertAdjacentHTML("beforeend",options(categories));
+  form.elements.status.innerHTML=options(statuses);form.elements.category.innerHTML=options(categories);
+  document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  window.addEventListener("hashchange",()=>setView(location.hash.slice(1)));
+  $("metrics").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(b)filterByStatus(b.dataset.status);});
+  $("search").addEventListener("input",e=>{state.query=e.target.value;state.page=1;renderInventory();});
+  $("status-filter").addEventListener("change",e=>filterByStatus(e.target.value));
+  $("category-filter").addEventListener("change",e=>{state.category=e.target.value;state.page=1;renderInventory();});
+  $("clear-filters").addEventListener("click",clearFilters);$("empty-clear").addEventListener("click",clearFilters);
+  $("asset-rows").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openForm(Number(b.dataset.edit));});
+  document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{const sort=b.dataset.sort;state.direction=state.sort===sort?-state.direction:1;state.sort=sort;state.page=1;renderInventory();}));
+  $("prev-page").addEventListener("click",()=>{state.page--;renderInventory();});$("next-page").addEventListener("click",()=>{state.page++;renderInventory();});
+  $("add-button").addEventListener("click",()=>openForm());$("export-button").addEventListener("click",exportCsv);
+  $("close-dialog").addEventListener("click",()=>dialog.close());$("cancel-button").addEventListener("click",()=>dialog.close());
+  form.elements.status.addEventListener("change",updateAssignment);form.addEventListener("submit",saveAsset);$("delete-button").addEventListener("click",deleteAsset);
+  $("login-form").addEventListener("submit",signIn);$("logout-button").addEventListener("click",signOut);
+  initializeAuth();
+}
+setup();
+
+</script>
+</body>
+</html>

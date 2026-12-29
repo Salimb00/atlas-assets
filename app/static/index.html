@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Atlas Assets | IT Asset Management</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <section class="login-page" id="login-page">
+    <article class="login-card">
+      <div class="login-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>atlas<span>.</span></strong></div>
+      <h1>Welcome back</h1><p class="login-intro">Sign in to your IT asset workspace.</p>
+      <form id="login-form">
+        <div id="login-error" class="form-error" role="alert" hidden></div>
+        <div class="fields login-fields">
+          <label>Username<input name="username" autocomplete="username" required maxlength="64" placeholder="Your username"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Your password"></label>
+        </div>
+        <button id="login-button" class="button primary login-submit" type="submit">Sign in</button>
+      </form>
+      <div id="demo-login-options" class="demo-login-options" hidden>
+        <p>Demo accounts</p>
+        <button type="button" class="button secondary" id="demo-admin">Try administrator</button>
+        <button type="button" class="button secondary" id="demo-viewer">Try read-only viewer</button>
+        <small>Fictional data for demonstration only.</small>
+      </div>
+    </article>
+    <p class="login-foot">Atlas Assets · IT asset management</p>
+  </section>
+  <div class="shell" id="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Atlas Assets overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>atlas<span class="brand-accent">.</span><small>Asset management</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="overview" aria-label="Overview"><span class="nav-icon dashboard-icon" aria-hidden="true">▦</span> Overview</button>
+        <button class="nav-item" data-view="assets" aria-label="All assets"><span class="nav-icon" aria-hidden="true">▤</span> All assets <span id="nav-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="activity" aria-label="Activity log"><span class="nav-icon" aria-hidden="true">◷</span> Activity log</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace"><span class="workspace-avatar">IT</span><div><strong>IT Operations</strong><small>Inventory workspace</small></div></div>
+        <span class="connection"><i></i><span id="connection-text">Connecting…</span></span>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="chevron">›</span><strong id="breadcrumb">Overview</strong></div><div class="topbar-right"><span id="mode-label" class="mode-label">Local workspace</span><div class="signed-in"><span class="profile-avatar" id="profile-avatar">IT</span><div class="user-label"><strong id="user-name"></strong><small id="user-role"></small></div></div><button class="button compact" id="logout-button">Sign out</button></div></header>
+      <div class="content">
+        <div id="preview-banner" class="preview-banner" hidden><span>Private preview · Uses sample data stored in this browser.</span><button id="reset-preview" type="button" class="text-button">Reset demo</button></div>
+        <section class="page-heading">
+          <div><p class="eyebrow" id="heading-eyebrow">INVENTORY MANAGEMENT</p><h1 id="page-title">Asset overview</h1><p id="page-description">Track hardware, assignments and the lifecycle of your IT equipment.</p></div>
+          <div class="heading-actions"><button class="button secondary" id="export-button"><span class="button-icon" aria-hidden="true">↓</span> Export CSV</button><button class="button primary" id="add-button"><span class="button-icon" aria-hidden="true">＋</span> Add asset</button></div>
+        </section>
+        <section id="overview-area" aria-label="Inventory overview">
+          <div class="metrics" id="metrics"></div>
+          <div class="distribution panel">
+            <div class="distribution-copy"><h2>Asset distribution</h2><p id="distribution-description">Fleet by lifecycle status</p></div>
+            <div class="distribution-data"><div class="distribution-bar" id="distribution-bar" aria-label="Asset status breakdown"></div><div class="distribution-legend" id="distribution-legend"></div></div>
+          </div>
+        </section>
+        <section class="panel inventory" id="inventory-area" aria-labelledby="inventory-title">
+          <div class="panel-heading"><div><h2 id="inventory-title">Asset inventory <span class="count-tag" id="inventory-count">0</span></h2><p>Manage equipment across your organization.</p></div></div>
+          <div class="toolbar">
+            <label class="search-wrap"><span aria-hidden="true" class="search-icon">⌕</span><input id="search" type="search" placeholder="Search assets, tags or people…" aria-label="Search assets"></label>
+            <label class="filter-wrap"><span class="filter-label">Status</span><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option></select></label>
+            <label class="filter-wrap"><span class="filter-label">Category</span><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select></label>
+            <button type="button" id="clear-filters" class="text-button" hidden>Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr>
+              <th><button class="sort-button" data-sort="tag">Asset <span id="sort-tag">↑</span></button></th>
+              <th>Category</th><th><button class="sort-button" data-sort="status">Status <span id="sort-status">↕</span></button></th>
+              <th>Assigned to</th><th>Location</th><th><span class="sr-only">Actions</span></th>
+            </tr></thead><tbody id="asset-rows"></tbody></table>
+            <div id="empty-state" class="empty-state" hidden><div class="empty-icon">▤</div><h3>No assets found</h3><p>Try changing the filters or register a new asset.</p><button id="empty-clear" class="button secondary">Clear filters</button></div>
+          </div>
+          <div class="pagination"><span id="page-info" aria-live="polite"></span><div class="page-buttons"><button id="prev-page" class="button compact">‹ Previous</button><span id="page-number"></span><button id="next-page" class="button compact">Next ›</button></div></div>
+        </section>
+        <section id="activity-area" class="panel activity" hidden>
+          <div class="panel-heading"><div><h2>Recent changes</h2><p>Track asset registrations, updates and removals.</p></div></div>
+          <div id="activity-list"></div>
+        </section>
+        <p class="footer">Atlas Assets <span>·</span> IT asset inventory</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="asset-dialog">
+    <form id="asset-form">
+      <div class="dialog-heading"><div><p class="eyebrow">ASSET RECORD</p><h2 id="dialog-title">Add asset</h2><p id="dialog-description">Register equipment in your inventory.</p></div><button type="button" class="close-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <div class="dialog-body">
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+        <div class="fields">
+          <label>Asset tag *<input name="tag" required minlength="2" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9\-]*" placeholder="IT-1013"></label>
+          <label>Asset name *<input name="name" required minlength="2" maxlength="120" placeholder="Dell Latitude 5450"></label>
+          <label>Category *<select name="category" required></select></label>
+          <label>Status *<select name="status" required></select></label>
+          <label>Assigned to<input name="assignee" maxlength="100" placeholder="Person or team"></label>
+          <label>Location *<input name="location" required minlength="2" maxlength="100" placeholder="Aarhus HQ"></label>
+          <label>Serial number<input name="serial" maxlength="100" placeholder="Optional"></label>
+          <label>Purchase date<input type="date" name="purchase_date"></label>
+          <label class="full-field">Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Condition, warranty, or other relevant details"></textarea></label>
+        </div>
+      </div>
+      <div class="dialog-footer"><button type="button" class="button danger" id="delete-button" hidden>Delete asset</button><div class="dialog-footer-right"><button type="button" class="button secondary" id="cancel-button">Cancel</button><button class="button primary" type="submit" id="save-button">Save asset</button></div></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

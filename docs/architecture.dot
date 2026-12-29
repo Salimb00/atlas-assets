@@ -1,0 +1,15 @@
+digraph architecture {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=.25, nodesep=.35, ranksep=.55, fontname="Arial", label="Atlas Assets · Application architecture", labelloc=t, fontsize=22, fontcolor="#18313c"];
+  node [shape=box, style="rounded,filled", fillcolor="#f4f8f7", color="#a8c7c1", fontname="Arial", fontsize=12, fontcolor="#18313c", margin=".18,.12"];
+  edge [color="#52787b", fontname="Arial", fontsize=10, fontcolor="#385d62"];
+  browser [label="Browser\nHTML · CSS · JavaScript",fillcolor="#d9efe8"];
+  api [label="FastAPI REST API\nPydantic validation"];
+  auth [label="Authentication\nRole checks · Session cookie"];
+  repo [label="Repository\nParameterized SQL\nTransactional audit"];
+  db [label="SQLite\nAssets · Activity\nUsers · Sessions", shape=cylinder,fillcolor="#e5edf8",color="#a5b7d0"];
+  browser -> api [label="JSON / HTTP"];
+  api -> auth [label="Verify user"];
+  api -> repo [label="Asset operations"];
+  auth -> db [label="Sessions & users"];
+  repo -> db [label="Read / write"];
+}

@@ -1,0 +1,14 @@
+digraph erd {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=.25, nodesep=.38, ranksep=.6, fontname="Arial", label="Atlas Assets · Logical data model", labelloc=t, fontsize=22,fontcolor="#18313c"];
+  node [shape=record,style="filled,rounded",fillcolor="#f4f8f7",color="#a8c7c1",fontname="Arial",fontcolor="#18313c",fontsize=11];
+  edge [color="#52787b",fontname="Arial",fontsize=10,fontcolor="#385d62"];
+  users [label="{USERS|PK id\lUQ username\ldisplay_name\lpassword_hash\lrole\ldemo\l}"];
+  sessions [label="{SESSIONS|PK token_hash\lFK user_id\lexpires_at\l}"];
+  assets [label="{ASSETS|PK id\lUQ tag\lUQ serial (non-empty)\lname · category · status\lassignee · location\lpurchase_date · notes\lcreated_at · updated_at\l}"];
+  activity [label="{ACTIVITY|PK id\lasset_id (snapshot)\lasset_tag · asset_name\laction · detail\lactor (username snapshot)\lcreated_at\l}"];
+  metadata [label="{METADATA|PK key\lvalue\l}"];
+  users -> sessions [label="1 to many",arrowhead=crow];
+  assets -> activity [label="1 to many (historical)",style=dashed,arrowhead=crow];
+  users -> activity [label="actor snapshot",style=dashed,arrowhead=crow];
+  {rank=same;users;assets;metadata;}
+}
