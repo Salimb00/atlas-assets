@@ -139,4 +139,4 @@ The browser workflow verifies sign-in, permissions, search, filtering, creation,
 
 This is a local, single-workspace portfolio prototype. It is not a production-hardened asset platform. Local demo credentials must not be used in a real environment. The per-process login throttle is illustrative; a production deployment would require HTTPS, distributed throttling, SSO or MFA, centralized identity and user lifecycle, CSRF review, database migrations, backup processes, operational monitoring and security review. The activity snapshots are not a tamper-proof compliance audit log.
 
-This project was developed with AI assistance as a portfolio learning project. Review the source and be prepared to explain the data model, API design, authentication, validation and architecture.
+This project was developed with AI assistance as a portfolio learning project, per only with frontend.
